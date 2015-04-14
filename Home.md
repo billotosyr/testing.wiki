@@ -20,7 +20,6 @@ If so, make sure it's rwx by "other", plus any contents of that directory
 
 + *install various prereqs*    
 >         yum install readline-devel.s390 readline-devel.s390x git svn fakeroot  
->         yum install git   
 
 + *Get yaml*   
 *First, download http://pyyaml.org/download/libyaml/yaml-0.1.5.tar.gz then*  
