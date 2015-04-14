@@ -98,7 +98,7 @@ If so, make sure it's rwx by "other", plus any contents of that directory
 *The following need to be copied from*  
 omnibus-software/config/software   
 *to*   
-opscode-omnibus/config/software    
+omnibus-chef/config/software    
 *and modified as noted below*   
 
 + ruby.rb
