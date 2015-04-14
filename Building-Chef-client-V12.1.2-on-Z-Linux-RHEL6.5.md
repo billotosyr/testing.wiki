@@ -1,10 +1,6 @@
 #Building Chef client V12.1.2 on Z Linux RHEL6.5  
 
 ##Before you begin   
-+ Download Java from
-[IBM developerWorks](https://www.ibm.com/developerworks/java/jdk/linux/download.html) and put it in a local repository. As an example, for this recipe we'll use  
-*http://tlbgsa.ibm.com/˜example/public/ibm-java-jre-7.0-7.1-s390x.tgz*
-Note, this step can't be automated because developerworks requires user info.
 + If you don't have one, get a GitHub account from [Join Github](https://github.com/join).
 + Register the server you are using with GitHub using these instructions
 [GitHub ssh-keys](https://help.github.com/articles/generating-ssh-keys/)
@@ -66,17 +62,17 @@ If so, make sure it's rwx by "other", plus any contents of that directory
 
 
 ---------------------------------
-##Building chef server:
+##Building chef client:
 
-*Use git repository opscode-omnibus for server, (omnibus-chef is for the client)*
+*Use git repository omnibus-chef for client*
 *Note that omnibus-software (subdirectory config/software) is the repository for ruby files to update as noted below*  
   
->         git clone https://github.com/chef/opscode-omnibus  
+>         git clone https://github.com/chef/omnibus-chef  
   
-*for a specific version, like 12.0.4 you can also download and unzip*  
-*https://github.com/chef/opscode-omnibus/releases/tag/12.0.4*   
+*for a specific version, like 12.1.2 you can also download and unzip*  
+*https://github.com/chef/omnibus-chef/archive/chef-12.1.2.tar.gz*   
   
->         git clone  https://github.com/chef/omnibus-chef      
+>         git clone  https://github.com/chef/omnibus-software      
   
 *(NOTE: omnibus-software has no releases)*  
   
