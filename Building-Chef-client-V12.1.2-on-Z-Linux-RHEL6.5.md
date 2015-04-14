@@ -124,96 +124,25 @@ opscode-omnibus/config/software
 >       source md5: "19e7f27540ee694308729fd677163649"
 >     end
 
-#####sqitch.rb    
-*the old version is no longer available, so use*   
->     default_version "0.999"
->            md5: "b3a9cac1254e0e90e4cc09fc84a66c93"
 
-*instead of*  
->     default_version "0.973"
->            md5: "0994e9f906a7a4a2e97049c8dbaef584"
 
-#####server-jre.rb   
-*need to use the IBM jre for Z. There is no "server-jre" available on the ibm site, so our server-jre
-is just the IBM jre. server-jre.rb copies the jre into the right directories:*    
->     name "server-jre"
->     
->     dependency "rsync"
->     
->     jre_dir = "#{install_dir}/embedded/jre"
->     
->     build do
->       command "wget http://tlbgsa.ibm.com/˜billo/public/ibm-java-jre-7.0-7.1-s390x.tgz"
->       command "mkdir -p #{jre_dir}"
->       command "tar xzf ibm-java-jre-7.0-7.1-s390x.tgz"
->       command "#{install_dir}/embedded/bin/rsync -a ./jre #{install_dir}/embedded"
->       command "chmod +x #{install_dir}/embedded/jre/bin/*"
->     end
-
-#####openresty.rb    
-*in the sequence of build parameters, take out all the jits and asms (not present on Z)*    
->     '--with-md5-asm',<--- remove
->     '--with-sha1-asm',<--- remove
->     '--with-pcre-jit',<--- remove
->     '--with-luajit', <--- remove
-
-####One file in  package-scripts/chef-server needs to be changed: postinst   
-*The file postinst needs to be changed to include some postinstall modifications of a couple files in the ohai package (cpu.rb and platform.rb)*   
+####3. One file in  package-scripts/chef needs to be changed: postinst   
+*The file postinst needs to be changed to include some postinstall modifications to a file in the ohai package (platform.rb)*   
 *The purpose of these modifications is to enable ohai to properly sense and report on the Z/390 platform*   
-*Just add the following lines just before the block of "next-step/welcome" messages in the postinst file*   
+*Just add the following lines just before the "Thank you for installing Chef!" message in the postinst file*   
 
 >        patch -p0 << END_OF_FILE
->        --- /opt/opscode/embedded/service/gem/ruby/2.1.0/gems/ohai-6.22.0/lib/ohai/plugins/linux/cpu.rb 2015-03-18 16:03:46.857938737 +0100
->        +++ /opt/opscode/embedded/service/gem/ruby/2.1.0/gems/ohai-6.22.0/lib/ohai/plugins/linux/cpu.rb 2015-03-18 16:09:58.097942687 +0100
->        @@ -30,7 +30,12 @@
->             current_cpu = \$1
->             cpu_number += 1
->           when /vendor_id\s+:\s(.+)/
->        -    cpuinfo[current_cpu]["vendor_id"] = \$1
->        +    vendor_id = \$1
->        +    if vendor_id =˜ (/IBM\/S390/)
->        +      cpuinfo["vendor_id"] = vendor_id
->        +    else
->        +      cpuinfo[current_cpu]["vendor_id"] = vendor_id
->        +    end
->           when /cpu family\s+:\s(.+)/
->             cpuinfo[current_cpu]["family"] = \$1
->           when /model\s+:\s(.+)/
->        @@ -52,6 +57,21 @@
->             cpuinfo[current_cpu]["cache_size"] = \$1
->           when /flags\s+:\s(.+)/
->             cpuinfo[current_cpu]["flags"] = \$1.split(' ')
->        +  when /bogomips per cpu:\s(.+)/
->        +    cpuinfo["bogomips per cpu"] = \$1
->        +  when /features\s+:\s(.+)/
->        +    cpuinfo["features"] = \$1.split(' ')
->        +  when /processor\s(\d):\s(.+)/
->        +    current_cpu = \$1
->        +    cpu_number += 1
->        +    cpuinfo[current_cpu] = Mash.new
->        +    current_cpu_info = \$2.split(',')
->        +    for i in current_cpu_info
->        +      name_value = i.split('=')
->        +      name = name_value[0].strip
->        +      value = name_value[1].strip
->        +      cpuinfo[current_cpu][name] = value
->        +    end
->           end
->        end
->        END_OF_FILE
->        
->        patch -p0 << END_OF_FILE
->        --- /opt/opscode/embedded/service/gem/ruby/2.1.0/gems/ohai-6.22.0/lib/ohai/plugins/linux/platform.rb    2015-03-18 11:04:30.217941332 +0100
->        +++ /opt/opscode/embedded/service/gem/ruby/2.1.0/gems/ohai-6.22.0/lib/ohai/plugins/linux/platform.rb    2015-03-18 11:05:31.607942099 +0100
->        @@ -100,7 +100,7 @@
->             platform_family "debian"
->           when /fedora/
->             platform_family "fedora"
->        -  when /oracle/, /centos/, /redhat/, /scientific/, /enterpriseenterprise/, /amazon/, /xenserver/ # Note that 'enterpriseenterprise' is oracle's LSB "distributor ID"
->        +  when /oracle/, /centos/, /redhat/, /scientific/, /enterpriseenterprise/, /amazon/, /xenserver/, /base/ # Note that 'enterpriseenterprise' is oracle's LSB "distributor ID"
->             platform_family "rhel"
->           when /suse/
->             platform_family "suse"
+>        --- /opt/chef/embedded/lib/ruby/gems/2.1.0/gems/ohai-8.1.1/lib/ohai/plugins/linux/platform.rb   2015-03-19 12:30:03.000000000 +0100
+>        +++ /opt/chef/embedded/lib/ruby/gems/2.1.0/gems/ohai-8.1.1/lib/ohai/plugins/linux/platform.rb   2015-03-19 12:34:16.000000000 +0100
+>        @@ -115,7 +115,7 @@
+>               platform_family "debian"
+>             when /fedora/, /pidora/
+>               platform_family "fedora"
+>        -    when /oracle/, /centos/, /redhat/, /scientific/, /enterpriseenterprise/, /amazon/, /xenserver/, /cloudlinux/, /ibm_powerkvm/, /parallels/ # Note that 'enterpriseenterprise' is oracle's LSB "distributor ID"
+>        +    when /oracle/, /centos/, /redhat/, /scientific/, /enterpriseenterprise/, /amazon/, /xenserver/, /cloudlinux/, /ibm_powerkvm/, /base/, /parallels/ # Note that 'enterpriseenterprise' is oracle's LSB "distributor ID"
+>               platform_family "rhel"
+>             when /suse/
+>               platform_family "suse"
 >        END_OF_FILE
 
 ###Kick off the build
