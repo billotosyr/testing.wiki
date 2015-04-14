@@ -275,75 +275,69 @@ is just the IBM jre. server-jre.rb copies the jre into the right directories:*
 >             platform_family "suse"
 >        END_OF_FILE
 
+###Kick off the build
 
-#-------------------------------------------
-#Kick off the build
-#
-bin/omnibus build chef-server --log-level=debug --override append_timestamp:false
-#This gives me copious debugging information plus produces an rpm that doesn't have a timestamp
-#Cleaning up between builds is done with
-bin/omnibus clean chef-server
-#or
-bin/omnibus clean chef-server --purge
-#for a total cleansing, including all the gzip files that had been downloaded
-#
-#NOTE it is equivalent to use this command to build
-#bundle exec omnibus build chef-server --log-level=debug --override append_timestamp:false
-#
-#-------------------------------------------
-#The whitelist
-#
-#After the build finishes building its components, it does a health check. It will fail the health check because of missing
-#items on the "whitelist"
-#
-#You will now find a directory named something like....
-#
-#/usr/local/lib/ruby/gems/2.1.0/bundler/gems/omnibus-51ca37c7b299/lib/omnibus/
-#containing a file health_check.rb
-#NOTE: the directory may have different alphanumerics in its name than 51ca37c7b299
-#
-#In health_check.rb you need to add the following list of files to the whitelist (after the items already there)
-#WHITELIST_LIBS = [
-# . . .
-#<<put new whitelist entries here>>
-#    ].freeze
+bin/omnibus build chef-server --log-level=debug --override append_timestamp:false    
 
+*This gives copious debugging information plus produces an rpm that doesn't have a timestamp*    
+*Cleaning up between builds is done with*    
+bin/omnibus clean chef-server    
+*or*    
+bin/omnibus clean chef-server --purge    
+*for a total cleansing, including all the gzip files that had been downloaded*    
 
-added:
-      /libmawt\.so/,
-      /libjvm\.so/,
-      /libj9thr26\.so/,
-      /libj9hookable26\.so/,
-      /libXext\.so/,
-      /libX11\.so/,
-      /libXrender\.so/,
-      /libXft\.so/,
-      /libXtst\.so/,
-      /libXi\.so/,
-      /libfreetype\.so/,
-      /libXau\.so/,
-      /libexpat\.so/,
-      /libX11\.so/,
-      /libXrender\.so/,
-      /libfontconfig\.so/,
-      /libXext\.so/,
-      /libxcb\.so/,
-      /libXau\.so/,
-      /libX11\.so/,
-      /libxcb\.so/,
-      /libXau\.so/,
-      /libreadline\.so/,
-      /libhistory\.so/,
-      /libreadline\.so/,
-      /libhistory\.so/,
+*NOTE it is equivalent to use this command to build*    
+bundle exec omnibus build chef-server --log-level=debug --override append_timestamp:false    
 
-#-------------------------------------------
-#After building, install the rpm to test it.
-#The server is controlled with the command chef-server-ctl
-#to start:
-chef-server-ctl start
-#to test
-chef-server-ctl test
+##The Whitelist
+
+*After the build finishes building its components, it does a health check. It may fail the health check because of missing items on the "whitelist"*    
+
+*You will now find a directory named something like....*    
+
+/usr/local/lib/ruby/gems/2.1.0/bundler/gems/omnibus-51ca37c7b299/lib/omnibus/    
+
+*containing a file health_check.rb*    
+*NOTE: the directory may have different alphanumerics in its name than 51ca37c7b299*    
+
+*In health_check.rb you need to add the following list of files to the whitelist (after the items already there)*    
+
+>     WHITELIST_LIBS = [
+>      . . .
+>           /libmawt\.so/,
+>           /libjvm\.so/,
+>           /libj9thr26\.so/,
+>           /libj9hookable26\.so/,
+>           /libXext\.so/,
+>           /libX11\.so/,
+>           /libXrender\.so/,
+>           /libXft\.so/,
+>           /libXtst\.so/,
+>           /libXi\.so/,
+>           /libfreetype\.so/,
+>           /libXau\.so/,
+>           /libexpat\.so/,
+>           /libX11\.so/,
+>           /libXrender\.so/,
+>           /libfontconfig\.so/,
+>           /libXext\.so/,
+>           /libxcb\.so/,
+>           /libXau\.so/,
+>           /libX11\.so/,
+>           /libxcb\.so/,
+>           /libXau\.so/,
+>           /libreadline\.so/,
+>           /libhistory\.so/,
+>           /libreadline\.so/,
+>           /libhistory\.so/
+>         ].freeze
+
+*After building, install the rpm to test it.*    
+*The server is controlled with the command chef-server-ctl*    
+*to start:*    
+chef-server-ctl start    
+*to test*    
+chef-server-ctl test    
 
  
 
