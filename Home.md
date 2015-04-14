@@ -75,7 +75,7 @@ bundle install --binstubs
 1. several files in config/software (see below)  
 1. one file in  package-scripts/chef-server (postinst)  
 
-####1. One file in the recipes directory.  
+####1. One file in the recipes directory needs to be changed: opscode-solr4.rb.  
 *The file is*  
     files/private-chef-cookbooks/private-chef/recipes/opscode-solr4.rb  
 *to change it execute this*  
@@ -216,64 +216,64 @@ is just the IBM jre. server-jre.rb copies the jre into the right directories:*
 >     '--with-pcre-jit',<--- remove
 >     '--with-luajit', <--- remove
 
-#Change one file in  package-scripts/chef-server
-#The file postinst needs to be changed to include some postinstall modifications of a couple files in the ohai package (cpu.rb and platform.rb)
-#The purpose of these modifications is to enable ohai to properly sense and report on the Z/390 platform
-#Just add the following lines just before the block of "next-step/welcome" messages in the postinst file
-#
-patch -p0 << END_OF_FILE
---- /opt/opscode/embedded/service/gem/ruby/2.1.0/gems/ohai-6.22.0/lib/ohai/plugins/linux/cpu.rb 2015-03-18 16:03:46.857938737 +0100
-+++ /opt/opscode/embedded/service/gem/ruby/2.1.0/gems/ohai-6.22.0/lib/ohai/plugins/linux/cpu.rb 2015-03-18 16:09:58.097942687 +0100
-@@ -30,7 +30,12 @@
-     current_cpu = \$1
-     cpu_number += 1
-   when /vendor_id\s+:\s(.+)/
--    cpuinfo[current_cpu]["vendor_id"] = \$1
-+    vendor_id = \$1
-+    if vendor_id =˜ (/IBM\/S390/)
-+      cpuinfo["vendor_id"] = vendor_id
-+    else
-+      cpuinfo[current_cpu]["vendor_id"] = vendor_id
-+    end
-   when /cpu family\s+:\s(.+)/
-     cpuinfo[current_cpu]["family"] = \$1
-   when /model\s+:\s(.+)/
-@@ -52,6 +57,21 @@
-     cpuinfo[current_cpu]["cache_size"] = \$1
-   when /flags\s+:\s(.+)/
-     cpuinfo[current_cpu]["flags"] = \$1.split(' ')
-+  when /bogomips per cpu:\s(.+)/
-+    cpuinfo["bogomips per cpu"] = \$1
-+  when /features\s+:\s(.+)/
-+    cpuinfo["features"] = \$1.split(' ')
-+  when /processor\s(\d):\s(.+)/
-+    current_cpu = \$1
-+    cpu_number += 1
-+    cpuinfo[current_cpu] = Mash.new
-+    current_cpu_info = \$2.split(',')
-+    for i in current_cpu_info
-+      name_value = i.split('=')
-+      name = name_value[0].strip
-+      value = name_value[1].strip
-+      cpuinfo[current_cpu][name] = value
-+    end
-   end
-end
-END_OF_FILE
+####One file in  package-scripts/chef-server needs to be changed: postinst   
+*The file postinst needs to be changed to include some postinstall modifications of a couple files in the ohai package (cpu.rb and platform.rb)*   
+*The purpose of these modifications is to enable ohai to properly sense and report on the Z/390 platform*   
+*Just add the following lines just before the block of "next-step/welcome" messages in the postinst file*   
 
-patch -p0 << END_OF_FILE
---- /opt/opscode/embedded/service/gem/ruby/2.1.0/gems/ohai-6.22.0/lib/ohai/plugins/linux/platform.rb    2015-03-18 11:04:30.217941332 +0100
-+++ /opt/opscode/embedded/service/gem/ruby/2.1.0/gems/ohai-6.22.0/lib/ohai/plugins/linux/platform.rb    2015-03-18 11:05:31.607942099 +0100
-@@ -100,7 +100,7 @@
-     platform_family "debian"
-   when /fedora/
-     platform_family "fedora"
--  when /oracle/, /centos/, /redhat/, /scientific/, /enterpriseenterprise/, /amazon/, /xenserver/ # Note that 'enterpriseenterprise' is oracle's LSB "distributor ID"
-+  when /oracle/, /centos/, /redhat/, /scientific/, /enterpriseenterprise/, /amazon/, /xenserver/, /base/ # Note that 'enterpriseenterprise' is oracle's LSB "distributor ID"
-     platform_family "rhel"
-   when /suse/
-     platform_family "suse"
-END_OF_FILE
+>        patch -p0 << END_OF_FILE
+>        --- /opt/opscode/embedded/service/gem/ruby/2.1.0/gems/ohai-6.22.0/lib/ohai/plugins/linux/cpu.rb 2015-03-18 16:03:46.857938737 +0100
+>        +++ /opt/opscode/embedded/service/gem/ruby/2.1.0/gems/ohai-6.22.0/lib/ohai/plugins/linux/cpu.rb 2015-03-18 16:09:58.097942687 +0100
+>        @@ -30,7 +30,12 @@
+>             current_cpu = \$1
+>             cpu_number += 1
+>           when /vendor_id\s+:\s(.+)/
+>        -    cpuinfo[current_cpu]["vendor_id"] = \$1
+>        +    vendor_id = \$1
+>        +    if vendor_id =˜ (/IBM\/S390/)
+>        +      cpuinfo["vendor_id"] = vendor_id
+>        +    else
+>        +      cpuinfo[current_cpu]["vendor_id"] = vendor_id
+>        +    end
+>           when /cpu family\s+:\s(.+)/
+>             cpuinfo[current_cpu]["family"] = \$1
+>           when /model\s+:\s(.+)/
+>        @@ -52,6 +57,21 @@
+>             cpuinfo[current_cpu]["cache_size"] = \$1
+>           when /flags\s+:\s(.+)/
+>             cpuinfo[current_cpu]["flags"] = \$1.split(' ')
+>        +  when /bogomips per cpu:\s(.+)/
+>        +    cpuinfo["bogomips per cpu"] = \$1
+>        +  when /features\s+:\s(.+)/
+>        +    cpuinfo["features"] = \$1.split(' ')
+>        +  when /processor\s(\d):\s(.+)/
+>        +    current_cpu = \$1
+>        +    cpu_number += 1
+>        +    cpuinfo[current_cpu] = Mash.new
+>        +    current_cpu_info = \$2.split(',')
+>        +    for i in current_cpu_info
+>        +      name_value = i.split('=')
+>        +      name = name_value[0].strip
+>        +      value = name_value[1].strip
+>        +      cpuinfo[current_cpu][name] = value
+>        +    end
+>           end
+>        end
+>        END_OF_FILE
+>        
+>        patch -p0 << END_OF_FILE
+>        --- /opt/opscode/embedded/service/gem/ruby/2.1.0/gems/ohai-6.22.0/lib/ohai/plugins/linux/platform.rb    2015-03-18 11:04:30.217941332 +0100
+>        +++ /opt/opscode/embedded/service/gem/ruby/2.1.0/gems/ohai-6.22.0/lib/ohai/plugins/linux/platform.rb    2015-03-18 11:05:31.607942099 +0100
+>        @@ -100,7 +100,7 @@
+>             platform_family "debian"
+>           when /fedora/
+>             platform_family "fedora"
+>        -  when /oracle/, /centos/, /redhat/, /scientific/, /enterpriseenterprise/, /amazon/, /xenserver/ # Note that 'enterpriseenterprise' is oracle's LSB "distributor ID"
+>        +  when /oracle/, /centos/, /redhat/, /scientific/, /enterpriseenterprise/, /amazon/, /xenserver/, /base/ # Note that 'enterpriseenterprise' is oracle's LSB "distributor ID"
+>             platform_family "rhel"
+>           when /suse/
+>             platform_family "suse"
+>        END_OF_FILE
 
 
 #-------------------------------------------
