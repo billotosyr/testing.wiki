@@ -1,4 +1,4 @@
-#Building Chef client V12.1.2 on Z Linux RHEL6.5  
+#Building Chef client V12.1.2 on Linux on Z RHEL6.5  
 
 ##Before you begin   
 + If you don't have one, get a GitHub account from [Join Github](https://github.com/join).
