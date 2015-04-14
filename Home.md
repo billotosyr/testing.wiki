@@ -278,13 +278,13 @@ is just the IBM jre. server-jre.rb copies the jre into the right directories:*
 
 ###Kick off the build
 
-bin/omnibus build chef-server --log-level=debug --override append_timestamp:false    
+**bin/omnibus build chef-server --log-level=debug --override append_timestamp:false**    
 
 *This gives copious debugging information plus produces an rpm that doesn't have a timestamp*    
 *Cleaning up between builds is done with*    
-bin/omnibus clean chef-server    
+**bin/omnibus clean chef-server**    
 *or*    
-bin/omnibus clean chef-server --purge    
+**bin/omnibus clean chef-server --purge**    
 *for a total cleansing, including all the gzip files that had been downloaded*    
 
 *NOTE it is equivalent to use this command to build*    
