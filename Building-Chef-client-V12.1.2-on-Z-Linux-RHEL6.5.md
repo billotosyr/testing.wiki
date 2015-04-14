@@ -95,9 +95,9 @@ If so, make sure it's rwx by "other", plus any contents of that directory
 >     use_s3_caching false   
 
 ####2. Two files in config/software 
-The following need to be copied from*  
+*The following need to be copied from*  
 omnibus-software/config/software   
-to   
+*to*   
 opscode-omnibus/config/software    
 *and modified as noted below*   
 
