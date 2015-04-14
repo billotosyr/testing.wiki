@@ -333,17 +333,8 @@ bundle exec omnibus build chef-server --log-level=debug --override append_timest
 >           /libfreetype\.so/,
 >           /libXau\.so/,
 >           /libexpat\.so/,
->           /libX11\.so/,
->           /libXrender\.so/,
 >           /libfontconfig\.so/,
->           /libXext\.so/,
 >           /libxcb\.so/,
->           /libXau\.so/,
->           /libX11\.so/,
->           /libxcb\.so/,
->           /libXau\.so/,
->           /libreadline\.so/,
->           /libhistory\.so/,
 >           /libreadline\.so/,
 >           /libhistory\.so/
 >         ].freeze
