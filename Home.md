@@ -216,7 +216,7 @@ is just the IBM jre. server-jre.rb copies the jre into the right directories:*
 >     jre_dir = "#{install_dir}/embedded/jre"
 >     
 >     build do
->       command "wget http://tlbgsa.ibm.com/˜billo/public/ibm-java-jre-7.0-7.1-s390x.tgz"
+>       command "wget http://tlbgsa.ibm.com/˜example/public/ibm-java-jre-7.0-7.1-s390x.tgz"
 >       command "mkdir -p #{jre_dir}"
 >       command "tar xzf ibm-java-jre-7.0-7.1-s390x.tgz"
 >       command "#{install_dir}/embedded/bin/rsync -a ./jre #{install_dir}/embedded"
