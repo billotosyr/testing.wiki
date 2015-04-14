@@ -13,43 +13,44 @@ If so, make sure it's rwx by "other", plus any contents of that directory
 
 ##Prereqs
 + *ensure RHEL 6.5 is installed*  
-cat /etc/redhat-release  
+**cat /etc/redhat-release**  
 + *Install or verify gcc is installed:*   
-rpm -qa | grep gcc  
-+ yum install readline-devel.s390 readline-devel.s390x git svn fakeroot  
-+ yum install git   
+**rpm -qa | grep gcc**  
++ *install various prereqs*    
+**yum install readline-devel.s390 readline-devel.s390x git svn fakeroot**  
+**yum install git**   
 + *Install yaml*   
-*Download http://pyyaml.org/download/libyaml/yaml-0.1.5.tar.gz*  
-tar -xvf yaml-0.1.5.tar.gz  
+*First, download http://pyyaml.org/download/libyaml/yaml-0.1.5.tar.gz then*  
+**tar -xvf yaml-0.1.5.tar.gz**  
 *Build and install yaml:*  
-cd yaml-0.1.5  
-./configure  
-make  
-make install  
+**cd yaml-0.1.5**  
+**./configure**  
+**make**  
+**make install**  
 + *Install Ruby (Ruby 2.1.4, built from source from  https://www.ruby-lang.org/en/downloads)*  
 *Untar/Unzip:*  
-wget http://cache.ruby-lang.org/pub/ruby/2.1/ruby-2.1.4.tar.gz   
-tar -xvf  ruby-2.1.4.tar.gz   
+**wget http://cache.ruby-lang.org/pub/ruby/2.1/ruby-2.1.4.tar.gz**   
+**tar -xvf  ruby-2.1.4.tar.gz**   
 *Build and Install:*  
-cd  ruby-2.1.4  
-./configure  
-make  
-make install  
+**cd  ruby-2.1.4**  
+**./configure**  
+**make**  
+**make install**  
 *Verify Ruby is installed*    
-ruby -v  
-+ Install Ruby Gems (gem 2.2.2 from source http://production.cf.rubygems.org/rubygems/rubygems-2.2.2.tgz)
+**ruby -v**  
++ *Install Ruby Gems (gem 2.2.2 from source http://production.cf.rubygems.org/rubygems/rubygems-2.2.2.tgz)*    
 *Untar/Unzip:*  
-tar -xvf  rubygems-2.2.2.tgz   
+**tar -xvf  rubygems-2.2.2.tgz**   
 *Build and install*  
-cd  rubygems-2.2.2
-ruby setup.rb
+**cd  rubygems-2.2.2**    
+**ruby setup.rb**    
 *Verify ruby gems installed*  
-gem env  
-gem install bundler  
-*Check that unzip and svn are installed*  
-using rpm -qa | grep "unzip\|svn"  
-*install rake*  
-gem install rake-compiler  
+**gem env**  
+**gem install bundler**  
++ *Check that unzip and svn are installed*  
+**using rpm -qa | grep "unzip\|svn"**  
++ *install rake*  
+**gem install rake-compiler**  
 
 ---------------------------------
 ##Building chef server:
@@ -57,17 +58,17 @@ gem install rake-compiler
 *Use git repository opscode-omnibus for server, (omnibus-chef is for the client)*
 *Note that omnibus-software (subdirectory config/software) is the repository for ruby files to update as noted below*  
   
-git clone https://github.com/chef/opscode-omnibus  
+**git clone https://github.com/chef/opscode-omnibus**  
   
 *for a specific version, like 12.0.4 you can also download and unzip*  
 *https://github.com/chef/opscode-omnibus/releases/tag/12.0.4*   
   
-git clone https://github.com/chef/omnibus-software  
+**git clone https://github.com/chef/omnibus-software**  
   
 *(NOTE: omnibus-software has no releases)*  
   
-cd opscode-omnibus  
-bundle install --binstubs  
+**cd opscode-omnibus**  
+**bundle install --binstubs**  
   
 ###You will need to change:
 1. one file in the recipes directory (opscode-solr4.rb)  
@@ -79,7 +80,7 @@ bundle install --binstubs
 *The file is*  
     files/private-chef-cookbooks/private-chef/recipes/opscode-solr4.rb  
 *to change it execute this*  
-sed -i 's/Xloggc/Xverbosegclog/g' opscode-omnibus/files/private-chef-cookbooks/private-chef/recipes/opscode-solr4.rb  
+**sed -i 's/Xloggc/Xverbosegclog/g' opscode-omnibus/files/private-chef-cookbooks/private-chef/recipes/opscode-solr4.rb**  
 *otherwise ibm java doesn't understand Xloggc and won't start*   
 ####2. One file in the base directory needs to be changed: omnibus.rb  
 *turn off S3 caching (which will enable a full true build) by commenting out these lines in omnibus.rb*  
@@ -335,9 +336,9 @@ bundle exec omnibus build chef-server --log-level=debug --override append_timest
 *After building, install the rpm to test it.*    
 *The server is controlled with the command chef-server-ctl*    
 *to start:*    
-chef-server-ctl start    
+**chef-server-ctl start**    
 *to test*    
-chef-server-ctl test    
+**chef-server-ctl test**    
 
  
 
