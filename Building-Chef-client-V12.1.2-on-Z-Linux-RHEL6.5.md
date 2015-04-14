@@ -94,45 +94,16 @@ If so, make sure it's rwx by "other", plus any contents of that directory
 *add*  
 >     use_s3_caching false   
 
-####2. Several files in config/software 
-*Of the files in opscode-omnibus/config/software that need to be changed, the following are already in the that directory (but need modification):*   
-+ openresty-lpeg.rb  
-+ opscode-solr4.rb  
-+ libossp-uuid.rb  
-
-*Whereas the following need to be copied from*  
-omnibus-software/config/software to opscode-omnibus/config/software  
-*and modified as noted below*  
+####2. Two files in config/software 
+The following need to be copied from*  
+omnibus-software/config/software   
+to   
+opscode-omnibus/config/software    
+*and modified as noted below*   
 
 + ruby.rb
-+ nodejs.rb
 + cacerts.rb
-+ sqitch.rb
-+ server-jre.rb
-+ openresty.rb
 
-#####openresty-lpeg.rb    
-*need to change LUADIR location because jit is not installed*   
->     make "LUADIR=#{install_dir}/embedded/lua/include/", env: env
-
-*instead of*   
->     make "LUADIR=#{install_dir}/embedded/luajit/include/luajit-2.0", env: env   
-
-#####opscode-solr4.rb
-*change url for lucene solr(old one has gone away). Change*   
->     source url: "http://www.dsgnwrld.com/am/lucene/solr/4.5.1/solr-#{version}.tgz",   
-
-*to*   
->     source url: "https://archive.apache.org/dist/lucene/solr/4.5.1/solr-#{version}.tgz",   
-
-#####libossp-uuid.rb   
-*ftp server no longer available. Change*  
->     source url: "ftp://ftp.ossp.org/pkg/lib/uuid/uuid-#{version}.tar.gz"   
-   
-*to*   
->     source url: "https://gnome-build-stage-1.googlecode.com/files/uuid-1.6.2.tar.gz",   
->            md5: "5db0d43a9022a6ebbbc25337ae28942f"   
-   
 #####ruby.rb   
 *need to add  "--with-setjmp-type=_setjmp" to config or server will crash*   
 >                        "--disable-dtrace",   
@@ -141,39 +112,6 @@ omnibus-software/config/software to opscode-omnibus/config/software
 *instead of*   
 >                        "--disable-dtrace"]   
    
-#####nodejs.rb     
-*need to use opensource node.js modified for Z*   
-    
-        NOTE: in the following, the line   
-            env["LINK"]="g++"   
-        is optional -- it's only needed if you are building into an nfs mounted filesystem
-        (without it in that circumstance, flock throws an error
-    
-*Change the code in the body of nodejs.rb to the following*    
->     name "nodejs"   
->     default_version "0.10.36"   
->    
->     dependency "python"   
->    
->     version "0.10.36" do   
->       source md5: "02de00cb56c976f71a5a9eb693511fe7"   
->     end   
->    
->   
->     source url: "https://github.com/andrewlow/node/archive/V8-3.14.5.9-Node.js-#{version}-201501281023.tar.gz"   
->   
->     relative_path "node-8-3.14.5.9-Node.js-#{version}-201501281023"   
->   
->     build do   
->       env = with_standard_compiler_flags(with_embedded_path)   
->       env["LINK"]="g++"   
->       command "#{install_dir}/embedded/bin/python ./configure" \   
->               " --dest-cpu=s390x --prefix=#{install_dir}/embedded", env: env   
->    
->       make "-j #{workers}", env: env   
->       make "install", env: env   
->     end   
-
 #####cacerts.rb
 *Need to use a more recent version, old one is no longer available*    
 >     default_version "2015.02.25"
