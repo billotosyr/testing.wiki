@@ -83,13 +83,13 @@ sed -i 's/Xloggc/Xverbosegclog/g' opscode-omnibus/files/private-chef-cookbooks/p
 *otherwise ibm java doesn't understand Xloggc and won't start*   
 ####2. One file in the base directory needs to be changed: omnibus.rb  
 *turn off S3 caching (which will enable a full true build) by commenting out these lines in omnibus.rb*  
-> \#use_s3_caching true  
-> \#s3_access_key  ENV['AWS_ACCESS_KEY_ID']  
-> \#s3_secret_key  ENV['AWS_SECRET_ACCESS_KEY']  
-> \#s3_bucket      'opscode-omnibus-cache'  
+>     #use_s3_caching true  
+>     #s3_access_key  ENV['AWS_ACCESS_KEY_ID']  
+>     #s3_secret_key  ENV['AWS_SECRET_ACCESS_KEY']  
+>     #s3_bucket      'opscode-omnibus-cache'  
 
 *add*  
-> use_s3_caching false   
+>     use_s3_caching false   
 
 ####3. Several files in config/software 
 *Of the files in opscode-omnibus/config/software that need to be changed, the following are already in the that directory (but need modification):*   
@@ -110,114 +110,112 @@ omnibus-software/config/software to opscode-omnibus/config/software
 
 #####openresty-lpeg.rb    
 *need to change LUADIR location because jit is not installed*   
-> make "LUADIR=#{install_dir}/embedded/lua/include/", env: env
+>     make "LUADIR=#{install_dir}/embedded/lua/include/", env: env
 
 *instead of*   
-> make "LUADIR=#{install_dir}/embedded/luajit/include/luajit-2.0", env: env   
+>     make "LUADIR=#{install_dir}/embedded/luajit/include/luajit-2.0", env: env   
 
-#-------------------------------------------
-#opscode-solr4.rb
-#had to change url for lucene solr(old one has gone away)
-#change
-source url: "http://www.dsgnwrld.com/am/lucene/solr/4.5.1/solr-#{version}.tgz",
-#to
-source url: "https://archive.apache.org/dist/lucene/solr/4.5.1/solr-#{version}.tgz",
-#-------------------------------------------
-#libossp-uuid.rb
-#ftp server no longer available
-#change
-source url: "ftp://ftp.ossp.org/pkg/lib/uuid/uuid-#{version}.tar.gz"
-#to
-source url: "https://gnome-build-stage-1.googlecode.com/files/uuid-1.6.2.tar.gz",
-       md5: "5db0d43a9022a6ebbbc25337ae28942f"
-#-------------------------------------------
-#ruby.rb
-#need to add  "--with-setjmp-type=_setjmp" to config or server will crash
-#use
-<                        "--disable-dtrace",
-<                        "--with-setjmp-type=_setjmp"]
-#instead of
->                        "--disable-dtrace"]
-#-------------------------------------------
-#nodejs.rb
-#Need to use opensource node.js modified for Z (from Andrew Low's github repository)
-#Change the code in the body of nodejs.rb to the following
-#NOTE: the line
-#env["LINK"]="g++"
-#is optional -- it's only needed if you are building into an nfs mounted filesystem (like /sandbox).
-#Without it in that circumstance, flock throws an error (flock doesn't work on nfs)
+#####opscode-solr4.rb
+*change url for lucene solr(old one has gone away). Change*   
+>     source url: "http://www.dsgnwrld.com/am/lucene/solr/4.5.1/solr-#{version}.tgz",   
 
-name "nodejs"
-default_version "0.10.36"
+*to*   
+>     source url: "https://archive.apache.org/dist/lucene/solr/4.5.1/solr-#{version}.tgz",   
 
-dependency "python"
+#####libossp-uuid.rb   
+*ftp server no longer available. Change*  
+>     source url: "ftp://ftp.ossp.org/pkg/lib/uuid/uuid-#{version}.tar.gz"   
+   
+*to*   
+>     source url: "https://gnome-build-stage-1.googlecode.com/files/uuid-1.6.2.tar.gz",   
+>            md5: "5db0d43a9022a6ebbbc25337ae28942f"   
+   
+#####ruby.rb   
+*need to add  "--with-setjmp-type=_setjmp" to config or server will crash*   
+>                        "--disable-dtrace",   
+>                        "--with-setjmp-type=_setjmp"]   
 
-version "0.10.36" do
-  source md5: "02de00cb56c976f71a5a9eb693511fe7"
-end
+*instead of*   
+>                        "--disable-dtrace"]   
+   
+#####nodejs.rb     
+*need to use opensource node.js modified for Z*   
+    
+        NOTE: in the following, the line   
+            env["LINK"]="g++"   
+        is optional -- it's only needed if you are building into an nfs mounted filesystem
+        (without it in that circumstance, flock throws an error
+    
+*Change the code in the body of nodejs.rb to the following*    
+>     name "nodejs"   
+>     default_version "0.10.36"   
+>    
+>     dependency "python"   
+>    
+>     version "0.10.36" do   
+>       source md5: "02de00cb56c976f71a5a9eb693511fe7"   
+>     end   
+>    
+>   
+>     source url: "https://github.com/andrewlow/node/archive/V8-3.14.5.9-Node.js-#{version}-201501281023.tar.gz"   
+>   
+>     relative_path "node-8-3.14.5.9-Node.js-#{version}-201501281023"   
+>   
+>     build do   
+>       env = with_standard_compiler_flags(with_embedded_path)   
+>       env["LINK"]="g++"   
+>       command "#{install_dir}/embedded/bin/python ./configure" \   
+>               " --dest-cpu=s390x --prefix=#{install_dir}/embedded", env: env   
+>    
+>       make "-j #{workers}", env: env   
+>       make "install", env: env   
+>     end   
 
+#####cacerts.rb
+*Need to use a more recent version, old one is no longer available*    
+>     default_version "2015.02.25"
 
-source url: "https://github.com/andrewlow/node/archive/V8-3.14.5.9-Node.js-#{version}-201501281023.tar.gz"
+*instead of*   
+>     default_version "2014.09.03"
 
-relative_path "node-8-3.14.5.9-Node.js-#{version}-201501281023"
+*plus add*    
+>     version "2015.02.25" do
+>       source md5: "19e7f27540ee694308729fd677163649"
+>     end
 
-build do
-  env = with_standard_compiler_flags(with_embedded_path)
-  env["LINK"]="g++"
-  command "#{install_dir}/embedded/bin/python ./configure" \
-          " --dest-cpu=s390x --prefix=#{install_dir}/embedded", env: env
+#####sqitch.rb    
+*the old version is no longer available, so use*   
+>     default_version "0.999"
+>            md5: "b3a9cac1254e0e90e4cc09fc84a66c93"
 
-  make "-j #{workers}", env: env
-  make "install", env: env
-end
+*instead of*  
+>     default_version "0.973"
+>            md5: "0994e9f906a7a4a2e97049c8dbaef584"
 
-#-------------------------------------------
-#cacerts.rb
-#Need to use a more recent version, old one is no longer available
-< default_version "2015.02.25"
-#instead of
-> default_version "2014.09.03"
-#plus
-< version "2015.02.25" do
-<   source md5: "19e7f27540ee694308729fd677163649"
-< end
-< source md5: "19e7f27540ee694308729fd677163649"
-#-------------------------------------------
-#
-#sqitch.rb
-#the old version is no longer available
-#use
-< default_version "0.999"
-<        md5: "b3a9cac1254e0e90e4cc09fc84a66c93"
-#instead of
-> default_version "0.973"
->        md5: "0994e9f906a7a4a2e97049c8dbaef584"
-#-------------------------------------------
-#server-jre.rb
-#need to use the IBM jre for Z. There is no "server-jre" available on the ibm site, so our server-jre
-#is just the IBM jre. server-jre.rb copies the jre into the right directories:
-name "server-jre"
+#####server-jre.rb   
+*need to use the IBM jre for Z. There is no "server-jre" available on the ibm site, so our server-jre
+is just the IBM jre. server-jre.rb copies the jre into the right directories:*    
+>     name "server-jre"
+>     
+>     dependency "rsync"
+>     
+>     jre_dir = "#{install_dir}/embedded/jre"
+>     
+>     build do
+>       command "wget http://tlbgsa.ibm.com/˜billo/public/ibm-java-jre-7.0-7.1-s390x.tgz"
+>       command "mkdir -p #{jre_dir}"
+>       command "tar xzf ibm-java-jre-7.0-7.1-s390x.tgz"
+>       command "#{install_dir}/embedded/bin/rsync -a ./jre #{install_dir}/embedded"
+>       command "chmod +x #{install_dir}/embedded/jre/bin/*"
+>     end
 
-dependency "rsync"
-
-jre_dir = "#{install_dir}/embedded/jre"
-
-build do
-  command "wget http://tlbgsa.ibm.com/˜billo/public/ibm-java-jre-7.0-7.1-s390x.tgz"
-  command "mkdir -p #{jre_dir}"
-  command "tar xzf ibm-java-jre-7.0-7.1-s390x.tgz"
-  command "#{install_dir}/embedded/bin/rsync -a ./jre #{install_dir}/embedded"
-  command "chmod +x #{install_dir}/embedded/jre/bin/*"
-end
-#-------------------------------------------
-#openresty.rb
-#in the sequence of build parameters, take out all the jits and asms (not present on Z)
+#####openresty.rb    
+*in the sequence of build parameters, take out all the jits and asms (not present on Z)*    
 >     '--with-md5-asm',<--- remove
 >     '--with-sha1-asm',<--- remove
 >     '--with-pcre-jit',<--- remove
 >     '--with-luajit', <--- remove
-#-------------------------------------------
-#
+
 #Change one file in  package-scripts/chef-server
 #The file postinst needs to be changed to include some postinstall modifications of a couple files in the ohai package (cpu.rb and platform.rb)
 #The purpose of these modifications is to enable ohai to properly sense and report on the Z/390 platform
