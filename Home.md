@@ -158,7 +158,7 @@ omnibus-software/config/software to opscode-omnibus/config/software
         NOTE: in the following, the line   
             env["LINK"]="g++"   
         is optional -- it's only needed if you are building into an nfs mounted filesystem
-        (without it in that circumstance, flock throws an error
+        (without it in that circumstance, flock throws an error)
     
 *Change the code in the body of nodejs.rb to the following*    
 >     name "nodejs"   
