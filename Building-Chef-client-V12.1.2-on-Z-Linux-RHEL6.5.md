@@ -81,23 +81,15 @@ If so, make sure it's rwx by "other", plus any contents of that directory
   
 *(NOTE: omnibus-software has no releases)*  
   
->         cd opscode-omnibus  
+>         cd omnibus-chef
 >         bundle install --binstubs  
   
 ###You will need to change:
-1. one file in the recipes directory (opscode-solr4.rb)  
 1. one file in the base directory (omnibus.rb)  
-1. several files in config/software (see below)  
+1. two files in config/software (see below)  
 1. one file in  package-scripts/chef-server (postinst)  
 
-####1. One file in the recipes directory needs to be changed: opscode-solr4.rb.  
-*The file is*  
-    files/private-chef-cookbooks/private-chef/recipes/opscode-solr4.rb  
-*to change it execute this*  
->     sed -i 's/Xloggc/Xverbosegclog/g' opscode-omnibus/files/private-chef-cookbooks/private-chef/recipes/opscode-solr4.rb  
-
-*otherwise ibm java doesn't understand Xloggc and won't start*   
-####2. One file in the base directory needs to be changed: omnibus.rb  
+####1. One file in the base directory needs to be changed: omnibus.rb  
 *turn off S3 caching (which will enable a full true build) by commenting out these lines in omnibus.rb*  
 >     #use_s3_caching true  
 >     #s3_access_key  ENV['AWS_ACCESS_KEY_ID']  
@@ -107,7 +99,7 @@ If so, make sure it's rwx by "other", plus any contents of that directory
 *add*  
 >     use_s3_caching false   
 
-####3. Several files in config/software 
+####2. Several files in config/software 
 *Of the files in opscode-omnibus/config/software that need to be changed, the following are already in the that directory (but need modification):*   
 + openresty-lpeg.rb  
 + opscode-solr4.rb  
