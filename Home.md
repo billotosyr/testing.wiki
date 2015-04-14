@@ -22,7 +22,7 @@ If so, make sure it's rwx by "other", plus any contents of that directory
 >         yum install readline-devel.s390 readline-devel.s390x git svn fakeroot  
 >         yum install git   
 
-+ *Install yaml*   
++ *Get yaml*   
 *First, download http://pyyaml.org/download/libyaml/yaml-0.1.5.tar.gz then*  
 >         tar -xvf yaml-0.1.5.tar.gz  
 
@@ -32,12 +32,12 @@ If so, make sure it's rwx by "other", plus any contents of that directory
 >         make  
 >         make install     
 
-+ *Install Ruby (Ruby 2.1.4, built from source from  https://www.ruby-lang.org/en/downloads)*  
++ *Get Ruby (Ruby 2.1.4, built from source from  https://www.ruby-lang.org/en/downloads)*  
 *Untar/Unzip:*  
 >         wget http://cache.ruby-lang.org/pub/ruby/2.1/ruby-2.1.4.tar.gz   
 >         tar -xvf  ruby-2.1.4.tar.gz  
 
-+ *Build and Install:*  
++ *Build and Install Ruby:*  
 >         cd  ruby-2.1.4  
 >         ./configure  
 >         make  
@@ -46,15 +46,15 @@ If so, make sure it's rwx by "other", plus any contents of that directory
 + *Verify Ruby is installed*    
 >         ruby -v  
 
-+ *Install Ruby Gems (gem 2.2.2 from source http://production.cf.rubygems.org/rubygems/rubygems-2.2.2.tgz)*    
++ *Get Ruby Gems (gem 2.2.2 from source http://production.cf.rubygems.org/rubygems/rubygems-2.2.2.tgz)*    
 *Untar/Unzip:*  
 >         tar -xvf  rubygems-2.2.2.tgz     
 
-+ *Build and install*  
++ *Build and install Ruby Gems*  
 >         cd  rubygems-2.2.2    
 >         ruby setup.rb    
 
-+ *Verify ruby gems installed*  
++ *Verify Ruby Gems installed*  
 >         gem env  
 >         gem install bundler  
 
