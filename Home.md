@@ -1,7 +1,8 @@
 #Building Chef server 12.0.4 on Z Linux REHL 6.5   
 ##Before you begin   
 + Download Java from
-[IBM developerWorks](https://www.ibm.com/developerworks/java/jdk/linux/download.html)
+[IBM developerWorks](https://www.ibm.com/developerworks/java/jdk/linux/download.html) and put it in a local repository. As an example, for this recipe we'll use  
+*http://tlbgsa.ibm.com/˜example/public/ibm-java-jre-7.0-7.1-s390x.tgz*
 Note, this step can't be automated because developerworks requires user info.
 + If you don't have one, get a GitHub account from [Join Github](https://github.com/join).
 + Register the server you are using with GitHub using these instructions
@@ -54,14 +55,20 @@ gem install rake-compiler
 ##Building chef server:
 
 *Use git repository opscode-omnibus for server, (omnibus-chef is for the client)*
-*Note that omnibus-software (subdirectory config/software) is the repository for ruby files to update as noted* below*  
+*Note that omnibus-software (subdirectory config/software) is the repository for ruby files to update as noted below*  
+  
 git clone https://github.com/chef/opscode-omnibus  
+  
 *for a specific version, like 12.0.4 you can also download and unzip*  
 *https://github.com/chef/opscode-omnibus/releases/tag/12.0.4*   
+  
 git clone https://github.com/chef/omnibus-software  
+  
 *(NOTE: omnibus-software has no releases)*  
+  
 cd opscode-omnibus  
 bundle install --binstubs  
+  
 ###You will need to change:
 1. one file in the recipes directory (opscode-solr4.rb)  
 1. one file in the base directory (omnibus.rb)  
@@ -81,37 +88,33 @@ sed -i 's/Xloggc/Xverbosegclog/g' opscode-omnibus/files/private-chef-cookbooks/p
 > \#s3_secret_key  ENV['AWS_SECRET_ACCESS_KEY']  
 > \#s3_bucket      'opscode-omnibus-cache'  
 
-#add
-     use_s3_caching false
-#-------------------------------------------
-#In order to make it possible to download a Z version of the jre, I've put the following file in
-#http://tlbgsa.ibm.com/˜billo/public/
-#
-#ibm-java-jre-7.0-7.1-s390x.tgz
-#
-#This is from the Java jim site
-#
-#Some ruby files need to be changed in opscode-omnibus/config/software.
-#Of the files in opscode-omnibus/config/software that need to be changed, the following are already in the that directory (but need modification):
-#openresty-lpeg.rb
-#opscode-solr4.rb
-#libossp-uuid.rb
-#
-#Whereas the following need to be copied from omnibus-software/config/software to opscode-omnibus/config/software, and modified as noted below
-#
-#ruby.rb
-#nodejs.rb
-#cacerts.rb
-#sqitch.rb
-#server-jre.rb
-#openresty.rb
-#
-#-------------------------------------------
-#openresty-lpeg.rb
-#need to change LUADIR location because jit is not installed
-make "LUADIR=#{install_dir}/embedded/lua/include/", env: env
-#instead of
-make "LUADIR=#{install_dir}/embedded/luajit/include/luajit-2.0", env: env
+*add*  
+> use_s3_caching false   
+
+####3. Several files in config/software 
+*Of the files in opscode-omnibus/config/software that need to be changed, the following are already in the that directory (but need modification):*   
++ openresty-lpeg.rb  
++ opscode-solr4.rb  
++ libossp-uuid.rb  
+
+*Whereas the following need to be copied from*  
+omnibus-software/config/software to opscode-omnibus/config/software  
+*and modified as noted below*  
+
++ ruby.rb
++ nodejs.rb
++ cacerts.rb
++ sqitch.rb
++ server-jre.rb
++ openresty.rb
+
+#####openresty-lpeg.rb    
+*need to change LUADIR location because jit is not installed*   
+> make "LUADIR=#{install_dir}/embedded/lua/include/", env: env
+
+*instead of*   
+> make "LUADIR=#{install_dir}/embedded/luajit/include/luajit-2.0", env: env   
+
 #-------------------------------------------
 #opscode-solr4.rb
 #had to change url for lucene solr(old one has gone away)
