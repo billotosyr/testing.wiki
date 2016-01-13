@@ -1,28 +1,48 @@
 #Building GO (master) on Z
 
 ##On an AMD64 machine (SLES 12 or RHEL 7.x):
-+ *create directory for Intel compiler*  
++ *Create directory for Intel compiler*  
 >         mkdir $HOME/go1.5.2
 >         cd $HOME/go1.5.2
 
-+ *download binary Intel compiler*   
++ *Download binary Intel compiler*   
 >         wget https://storage.googleapis.com/golang/go1.5.2.linux-amd64.tar.gz
 >         tar xvfz go1.5.2.linux-amd64.tar.gz
 
-+ *Clone go for Linux on Z repository*    
++ *Clone GO for Linux on Z repository*    
 >         cd $HOME
 >         git clone git@github.com:linux-on-ibm-z/go.git 
 
-+ *Get yaml*   
-*First, download http://pyyaml.org/download/libyaml/yaml-0.1.5.tar.gz then*  
->         tar -xvf yaml-0.1.5.tar.gz  
++ *Build bootstrap compiler*   
+>         export GOROOT=$HOME/go
+>         export GOROOT_BOOTSTRAP=$HOME/go1.5.2/go 
+>         cd $HOME/go/src 
+>         GOOS=linux GOARCH=s390x ./bootstrap.bash
 
-+ *Build and install yaml:*  
->         cd yaml-0.1.5  
+##Switch to a Z machine (SLES12 or RHEL7.x):
+
+---
+
+*If you don't have a filesystem shared with the AMD64 machine then deep copy $HOME/go-linux-s390x-bootstrap to $HOME on*
+*the Z machine and re-execute*
+
+
+>         cd $HOME
+>         git clone git@github.com:linux-on-ibm-z/go.git
+
+---
+
++ *Build GO compiler on Z:*  
+>         export GOROOT_BOOTSTRAP=$HOME/go-linux-s390x-bootstrap 
 >         ./configure  
 >         make  
 >         make install     
 
+
+
+export GOROOT=$HOME/go 
+cd $HOME/go/src 
+./make.bash 
 + *Get Ruby (Ruby 2.1.4, built from source from  https://www.ruby-lang.org/en/downloads)*  
 *Untar/Unzip:*  
 >         wget http://cache.ruby-lang.org/pub/ruby/2.1/ruby-2.1.4.tar.gz   
