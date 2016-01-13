@@ -1,6 +1,6 @@
 #Building GO (master) on Z
 
-##On an AMD64 machine (SLES 12 or RHEL 7.x):
+##On a machine with an Intel or AMD processor (SLES 12 or RHEL 7.x):
 + *Create directory for Intel compiler*  
 >         mkdir $HOME/go1.5.2
 >         cd $HOME/go1.5.2
