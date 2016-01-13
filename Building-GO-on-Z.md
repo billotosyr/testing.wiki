@@ -23,8 +23,10 @@
 
 ---
 
-*If you don't have a filesystem shared with the AMD64 machine then deep copyz*
+*If you don't have a filesystem shared with the AMD64 machine then deep copy*
+
 *$HOME/go-linux-s390x-bootstrap*
+
 *to $HOME on the Z machine and re-execute*
 
 
