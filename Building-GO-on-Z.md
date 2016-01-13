@@ -1,4 +1,13 @@
-# Building GO (master) on Z
+# Building Go on z
+
+These instructions describe how to build the latest development version of Go for IBM Linux on z Systems running SLES 12 or RHEL 7.x.
+
+Building Go for IBM Linux on z Systems is a two stage process:
+
+1. Build the Go bootstrap tool on an Intel/AMD-based machine running an up-to-date version of Linux
+2. Build the Go compiler on an IBM Linux on z System
+
+For more generic information on how the Go bootstrapping process works take a look at this [blog entry](http://dave.cheney.net/2015/10/16/bootstrapping-go-1-5-on-non-intel-platforms).
 
 ## On a machine with an Intel or AMD processor (SLES 12 or RHEL 7.x):
 1. Create directory for Intel compiler
