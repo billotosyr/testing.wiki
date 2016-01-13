@@ -5,11 +5,13 @@ These instructions describe how to build the latest development version of Go fo
 Building Go for IBM Linux on z Systems is a two stage process:
 
 1. Build the Go bootstrap tool on an Intel/AMD-based machine running an up-to-date version of Linux
-2. Build the Go compiler on an IBM Linux on z System
+2. Build the Go tool-chain on an IBM Linux on z System
 
 For more generic information on how the Go bootstrapping process works take a look at this [blog entry](http://dave.cheney.net/2015/10/16/bootstrapping-go-1-5-on-non-intel-platforms).
 
-## On a machine with an Intel or AMD processor (SLES 12 or RHEL 7.x):
+## Build the Go bootstrap tool
+To build the Go bootstrap tool you will need use an Intel/AMD-based machine running an up-to-date version of Linux. This guide has been tested on SLES 12 and RHEL 7.x.
+
 1. Create directory for Intel compiler
     ```
 mkdir $HOME/go1.5.2
@@ -35,7 +37,9 @@ cd $HOME/go/src
 GOOS=linux GOARCH=s390x ./bootstrap.bash
     ```
 
-##Switch to a Z machine (SLES12 or RHEL7.x):
+## Build the Go tool-chain
+To build the Go tool-chain you will need to have successfully built the Go bootstrap tool (see above). To build the Go tool-chain you will need to use an IBM Linux on z System running SLES 12 or RHEL 7.x.
+
 *__NOTE__: If you don't have a filesystem shared with the AMD64 machine 
 then deep copy $HOME/go-linux-s390x-bootstrap
 to $HOME on the Z machine and re-execute the following command:*
