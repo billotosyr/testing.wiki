@@ -14,7 +14,6 @@
 >         git clone git@github.com:linux-on-ibm-z/go.git 
 
 + *Build bootstrap compiler*   
->         export GOROOT=$HOME/go
 >         export GOROOT_BOOTSTRAP=$HOME/go1.5.2/go 
 >         cd $HOME/go/src 
 >         GOOS=linux GOARCH=s390x ./bootstrap.bash
@@ -35,12 +34,11 @@
 
 ---
 
-+ *Build GO compiler on Z:*
++ *Build GO compiler on Z and run tests:*
 >         export GOROOT_BOOTSTRAP=$HOME/go-linux-s390x-bootstrap
->         export GOROOT=$HOME/go
 >         cd $HOME/go/src
->         ./make.bash 
+>         ./all.bash
 
 + *Set path to use new compiler*  
->         export PATH=$GOROOT/pkg/tool/linux_s390x:$GOROOT/bin:$PATH 
+>         export PATH=$HOME/go/bin:$PATH
 
