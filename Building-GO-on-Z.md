@@ -1,5 +1,7 @@
 On an AMD64 machine (SLES 12 or RHEL 7.x): 
-  
++ *ensure RHEL 6.5 is installed*  
+>         cat /etc/redhat-release
+
 mkdir $HOME/go1.5.2 
 cd $HOME/go1.5.2 
 wget https://storage.googleapis.com/golang/go1.5.2.linux-amd64.tar.gz 
