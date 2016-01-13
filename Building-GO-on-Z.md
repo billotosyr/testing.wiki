@@ -32,17 +32,14 @@
 
 ---
 
-+ *Build GO compiler on Z:*  
->         export GOROOT_BOOTSTRAP=$HOME/go-linux-s390x-bootstrap 
->         ./configure  
->         make  
->         make install     
++ *Build GO compiler on Z:*
+>         export GOROOT_BOOTSTRAP=$HOME/go-linux-s390x-bootstrap
+>         export GOROOT=$HOME/go
+>         cd $HOME/go/src
+>         ./make.bash 
 
 
 
-export GOROOT=$HOME/go 
-cd $HOME/go/src 
-./make.bash 
 + *Get Ruby (Ruby 2.1.4, built from source from  https://www.ruby-lang.org/en/downloads)*  
 *Untar/Unzip:*  
 >         wget http://cache.ruby-lang.org/pub/ruby/2.1/ruby-2.1.4.tar.gz   
