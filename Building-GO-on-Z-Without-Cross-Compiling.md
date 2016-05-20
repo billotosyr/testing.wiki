@@ -18,3 +18,8 @@ export GOROOT_BOOTSTRAP=$HOME/go1.5.2/go
 cd $HOME/go/src 
 GOOS=linux GOARCH=s390x ./bootstrap.bash
     ```
+1. Create a directory for the amd64 version of the Go tool-chain.
+    ```
+mkdir $HOME/go1.5.2
+cd $HOME/go1.5.2
+    ```
