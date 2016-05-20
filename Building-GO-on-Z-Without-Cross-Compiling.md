@@ -19,3 +19,10 @@ ar -x golang-1.6-go_1.6.1-0ubuntu1_s390x.deb
 tar -xvf data.tar.xz
 rm usr/lib/go-1.6/src
     ```
+4. Change to your $HOME directory and execute the following
+
+   ```
+ar -x golang-1.6-go_1.6.1-0ubuntu1_s390x.deb 
+tar -xvf data.tar.xz
+rm usr/lib/go-1.6/src
+    ```
