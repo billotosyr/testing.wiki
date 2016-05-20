@@ -28,6 +28,7 @@ rm usr/lib/go-1.6/src
 git clone git@github.com:linux-on-ibm-z/go.git
     ```
 5. Execute
+
    ```
 cp -r $HOME/go/src $HOME/ubuntu/usr/lib/go-1.6/
     ```
