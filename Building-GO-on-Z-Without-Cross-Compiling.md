@@ -9,3 +9,6 @@ Building Go for IBM Linux on z Systems is a three stage process:
 2. Use the resulting bootstrap compiler to build the Go tool-chain for Linux on z
 
 #### Step 1: Download and unpack a go compiler from the Ubuntu Launchpad
+1. Create a directory, for example $HOME/ubuntu
+2. Download this file into that directory
+http://launchpadlibrarian.net/253551511/golang-1.6-go_1.6.1-0ubuntu1_s390x.deb
