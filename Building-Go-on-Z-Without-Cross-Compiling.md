@@ -16,7 +16,7 @@ Building Go for IBM Linux on z Systems is a four stage process:
    ```
 wget http://launchpadlibrarian.net/253551511/golang-1.6-go_1.6.1-0ubuntu1_s390x.deb
     ```
-3. Execute the following commands in $HOME/ubuntu:
+1. Execute the following commands in $HOME/ubuntu:
 
    ```
 ar -x golang-1.6-go_1.6.1-0ubuntu1_s390x.deb 
@@ -34,13 +34,13 @@ git checkout release-branch.go1.6
     ```
 
 #### Step 3: Use the Launchpad compiler to generate a bootstrap compiler
-5. Execute:
+1. Execute:
 
    ```
 cp -r $HOME/go/src $HOME/ubuntu/usr/lib/go-1.6/
     ```
 
-6. Create this file: 
+2. Create this file: 
 
     $HOME/ubuntu/usr/lib/go-1.6/src/runtime/internal/sys/zversion.go 
 
@@ -56,7 +56,7 @@ const TheVersion = `go1.6`
 const Goexperiment = ``
 const StackGuardMultiplier = 1
    ```
-7. Execute:
+3. Execute:
 
    ```
 export GOROOT=$HOME/go
@@ -69,7 +69,7 @@ export GOROOT_BOOTSTRAP=$HOME/go-linux-s390x-bootstrap
 
 #### Step 4: Use the resulting bootstrap compiler to build Go
 
-7. In $HOME/go/src execute:
+1. In $HOME/go/src execute:
 
    ```
 export GOROOT_BOOTSTRAP=$HOME/go-linux-s390x-bootstrap
