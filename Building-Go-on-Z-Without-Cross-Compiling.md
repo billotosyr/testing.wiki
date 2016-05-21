@@ -69,7 +69,7 @@ export GOROOT_BOOTSTRAP=$HOME/go-linux-s390x-bootstrap
 
 #### Step 4: Use the resulting bootstrap compiler to build Go
 
-7. Execute:
+7. In $HOME/go/src execute:
 
    ```
 export GOROOT_BOOTSTRAP=$HOME/go-linux-s390x-bootstrap
