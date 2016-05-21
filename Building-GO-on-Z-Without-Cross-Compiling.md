@@ -5,8 +5,9 @@ These instructions describe how to build version 1.6 of Go for IBM Linux on z Sy
 Building Go for IBM Linux on z Systems is a three stage process:
 
 1. Download and unpack a go compiler from the Ubuntu Launchpad
-2. Use this compiler to generate a bootstrap compiler
-2. Use the resulting bootstrap compiler to build the Go tool-chain for Linux on z
+2. Download and checkout a go version 1.6 source tree for Linux on Z
+3. Use the Ubuntu version of the compiler to generate a bootstrap compiler
+4. Use the resulting bootstrap compiler to build the Go tool-chain for Linux on z
 
 #### Step 1: Download and unpack a go compiler from the Ubuntu Launchpad
 1. Create a directory, for example $HOME/ubuntu
