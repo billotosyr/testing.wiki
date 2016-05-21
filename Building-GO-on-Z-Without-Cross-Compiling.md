@@ -54,4 +54,6 @@ export GOROOT=$HOME/go
 export GOROOT_BOOTSTRAP=$HOME/ubuntu/usr/lib/go-1.6
 cd $HOME/go/src
 GOOS=linux GOARCH=s390x ./bootstrap.bash
+export GOROOT_BOOTSTRAP=$HOME/go-linux-s390x-bootstrap
+./all.bash
    ```
