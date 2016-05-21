@@ -32,6 +32,8 @@ git clone git@github.com:linux-on-ibm-z/go.git
 cd go
 git checkout release-branch.go1.6
     ```
+
+#### Step 3: Use the Ubuntu version of the compiler to generate a bootstrap compiler
 5. Execute:
 
    ```
