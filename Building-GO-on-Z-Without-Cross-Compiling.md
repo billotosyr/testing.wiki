@@ -26,6 +26,8 @@ rm usr/lib/go-1.6/src
 
    ```
 git clone git@github.com:linux-on-ibm-z/go.git
+cd go
+git checkout release-branch.go1.6
     ```
 5. Execute
 
