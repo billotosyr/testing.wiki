@@ -66,6 +66,14 @@ GOOS=linux GOARCH=s390x ./bootstrap.bash
 export GOROOT_BOOTSTRAP=$HOME/go-linux-s390x-bootstrap
 ./all.bash
    ```
+
 #### Step 4: Use the resulting bootstrap compiler to build Go
+
+7. Execute:
+
+   ```
+export GOROOT_BOOTSTRAP=$HOME/go-linux-s390x-bootstrap
+./all.bash
+   ```
 
 The go compiler will build and run its built-in tests.
