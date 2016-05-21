@@ -50,6 +50,8 @@ const StackGuardMultiplier = 1
 7. Execute
 
    ```
+export GOROOT=$HOME/go
+export GOROOT_BOOTSTRAP=$HOME/ubuntu/usr/lib/go-1.6
 cd $HOME/go/src
 GOOS=linux GOARCH=s390x ./bootstrap.bash
    ```
