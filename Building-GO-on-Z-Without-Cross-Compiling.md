@@ -23,7 +23,9 @@ ar -x golang-1.6-go_1.6.1-0ubuntu1_s390x.deb
 tar -xvf data.tar.xz
 rm usr/lib/go-1.6/src
     ```
-4. Change to your $HOME directory and execute the following:
+
+#### Step 2: Download and checkout a go version 1.6 source tree for Linux on Z
+1. Change to $HOME and execute the following:
 
    ```
 git clone git@github.com:linux-on-ibm-z/go.git
