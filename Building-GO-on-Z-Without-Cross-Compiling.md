@@ -47,4 +47,9 @@ const TheVersion = `go1.6`
 const Goexperiment = ``
 const StackGuardMultiplier = 1
    ```
+7. Execute
 
+   ```
+cd $HOME/go/src
+GOOS=linux GOARCH=s390x ./bootstrap.bash
+   ```
