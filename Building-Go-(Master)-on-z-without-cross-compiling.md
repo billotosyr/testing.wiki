@@ -28,9 +28,7 @@ rm usr/lib/go-1.6/src
 1. Change to $HOME and execute the following:
 
    ```
-git clone git@github.com:linux-on-ibm-z/go.git
-cd go
-git checkout release-branch.go1.6
+git clone https://go.googlesource.com/go
     ```
 
 #### Step 3: Use the Launchpad compiler to generate a bootstrap compiler
