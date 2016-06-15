@@ -45,7 +45,6 @@ cp -r $HOME/go/src $HOME/ubuntu/usr/lib/go-1.6/
     with the following text as its content:
 
    ```
-
 package sys
 
 const DefaultGoroot = `/sandbox/billo/go1.6/go`
