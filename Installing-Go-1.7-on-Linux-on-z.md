@@ -1,6 +1,6 @@
-# Building Go 1.6 on z Without Cross Compiling
+# Installing Go 1.7 on Linux on z
 
-These instructions describe how to build version 1.6 of Go for IBM Linux on z Systems running SLES 12 or RHEL 7.x. Ubuntu 16.0.4 is already distributed with a Go 1.6 compiler. These instructions do not require you to download an x86 binary or to cross compile from an x86 machine. All the steps are completed on a Linux on Z server.
+These instructions describe how to install version 1.7 of Go for IBM Linux on z Systems running SLES 12 or RHEL 7.x or Ubuntu 16.0.4. These instructions do not require you to download an x86 binary or to cross compile from an x86 machine. All the steps are completed on a Linux on Z server.
 
 Building Go for IBM Linux on z Systems is a four stage process:
 
