@@ -4,6 +4,7 @@ These instructions describe how to install version 1.7 of Go for IBM Linux on z 
 
 Installing Go 1.7 for IBM Linux on z Systems simply involves downloading and unpacking a binary tarball, and possibly one or two other small steps:
 
+## To install Go 1.7 for everyone's use on a system
 1. Download and unpack a Go compiler from the Ubuntu Launchpad
 2. Download a Go version 1.6 source tree for Linux on Z
 3. Use the Launchpad compiler to generate a bootstrap compiler
