@@ -36,10 +36,10 @@ tar -xzf go1.7.1.linux-s390x.tar.gz
 Add ``$HOME/go/bin`` to the ``PATH`` environment variable. You can do this by adding this line to your .profile file:
 
    ```
-export PATH=$PATH:/usr/local/go/bin
+export PATH=$PATH:$HOME/go/bin
    ```
 
-Also add this to your .profile file:
+Also add this to your .profile file to enable CGO:
 
    ```
 export CC=gcc
