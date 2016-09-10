@@ -33,14 +33,13 @@ In a directory of your choice, for example $HOME:
 wget https://storage.googleapis.com/golang/go1.7.1.linux-s390x.tar.gz
 tar -xzf go1.7.1.linux-s390x.tar.gz
    ```
-Add ``$HOME/go/bin`` to the ``PATH`` environment variable. You can do this by adding this line to your .profile:
+Add ``$HOME/go/bin`` to the ``PATH`` environment variable. You can do this by adding this line to your .profile file:
 
    ```
 export PATH=$PATH:/usr/local/go/bin
    ```
 
-On SLES or RHEL perfom this extra step. ``cd`` to the directory where gcc is installed, usually ``/usr/bin``, then execute
-
+Also add this to your .profile file:
    ```
 sudo ln gcc s390x-linux-gnu-gcc
 
