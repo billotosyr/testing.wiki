@@ -2,7 +2,7 @@
 
 These instructions describe how to install version 1.7 of Go for IBM Linux on z Systems running SLES 12, RHEL 7.x or Ubuntu 16.0.4. These instructions do not require you to download an x86 binary or to cross compile from an x86 machine. All the steps are completed on a Linux on Z server.
 
-Building Go for IBM Linux on z Systems is a four stage process:
+Installing Go 1.7 for IBM Linux on z Systems simply involves downloading and unpacking a binary tarball, and possibly one or two other small steps:
 
 1. Download and unpack a Go compiler from the Ubuntu Launchpad
 2. Download a Go version 1.6 source tree for Linux on Z
