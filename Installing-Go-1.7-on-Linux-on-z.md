@@ -40,8 +40,8 @@ export PATH=$PATH:/usr/local/go/bin
    ```
 
 Also add this to your .profile file:
+
    ```
 export CC=gcc
-
    ```
 
