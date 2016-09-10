@@ -12,7 +12,7 @@ wget https://storage.googleapis.com/golang/go1.7.1.linux-s390x.tar.gz
 chmod ugo+r go1.7.1.linux-s390x.tar.gz
 sudo tar -C /usr/local -xzf go1.7.1.linux-s390x.tar.gz
    ```
-Add ``/usr/local/go/bin`` to the ``PATH`` environment variable. You can do this by adding this line to /etc/profile.
+Add ``/usr/local/go/bin`` to the ``PATH`` environment variable. You can do this system-wide by adding this line to /etc/profile.
 
 On SLES or RHEL perfom this extra step
 
