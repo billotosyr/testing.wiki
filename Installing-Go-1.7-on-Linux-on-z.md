@@ -19,6 +19,9 @@ export PATH=$PATH:/usr/local/go/bin
    ```
 
 On SLES or RHEL perfom this extra step
+   ```
+
+   ```
 
 #### Step 2: Download a Go version 1.6 source tree for Linux on Z
 1. Change to $HOME and execute the following:
