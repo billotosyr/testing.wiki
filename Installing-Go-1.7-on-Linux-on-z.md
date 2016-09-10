@@ -41,8 +41,7 @@ export PATH=$PATH:/usr/local/go/bin
 
 Also add this to your .profile file:
    ```
-sudo ln gcc s390x-linux-gnu-gcc
+export CC=gcc
 
    ```
-This step is not necessary on Ubuntu as the link is already created.
 
