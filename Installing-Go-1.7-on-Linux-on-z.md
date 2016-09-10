@@ -18,10 +18,13 @@ Add ``/usr/local/go/bin`` to the ``PATH`` environment variable. You can do this 
 export PATH=$PATH:/usr/local/go/bin
    ```
 
-On SLES or RHEL perfom this extra step
-   ```
+On SLES or RHEL perfom this extra step. ``cd`` to the directory where gcc is installed, usually ``/usr/bin``, then execute
 
    ```
+sudo ln gcc s390x-linux-gnu-gcc
+
+   ```
+This step is not necessary on Ubuntu as the link is already created.
 
 #### Step 2: Download a Go version 1.6 source tree for Linux on Z
 1. Change to $HOME and execute the following:
