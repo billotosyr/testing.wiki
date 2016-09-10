@@ -11,7 +11,7 @@ In a directory of your choice:
 wget https://storage.googleapis.com/golang/go1.7.1.linux-s390x.tar.gz
 chmod ugo+r go1.7.1.linux-s390x.tar.gz
 sudo tar -C /usr/local -xzf go1.7.1.linux-s390x.tar.gz
-    ```
+   ```
 
    ```
 ar -x golang-1.6-go_1.6.1-0ubuntu1_s390x.deb 
