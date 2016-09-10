@@ -13,11 +13,6 @@ chmod ugo+r go1.7.1.linux-s390x.tar.gz
 sudo tar -C /usr/local -xzf go1.7.1.linux-s390x.tar.gz
    ```
 
-   ```
-ar -x golang-1.6-go_1.6.1-0ubuntu1_s390x.deb 
-tar -xvf data.tar.xz
-rm usr/lib/go-1.6/src
-    ```
 
 #### Step 2: Download a Go version 1.6 source tree for Linux on Z
 1. Change to $HOME and execute the following:
