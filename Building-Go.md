@@ -1,9 +1,9 @@
 <!---PACKAGE:Go--->
-<!---DISTRO:SLES 11.x:1.7.x--->
-<!---DISTRO:SLES 12.x:1.7.x--->
-<!---DISTRO:RHEL 7.x:1.7.x--->
-<!---DISTRO:RHEL 6.x:1.7.x--->
-<!---DISTRO:Ubuntu 16.x:1.7.x--->
+<!---DISTRO:SLES 11.x:1.8.x--->
+<!---DISTRO:SLES 12.x:1.8.x--->
+<!---DISTRO:RHEL 7.x:1.8.x--->
+<!---DISTRO:RHEL 6.x:1.8.x--->
+<!---DISTRO:Ubuntu 16.x:1.8.x--->
 
 # Building Go  
 
@@ -21,7 +21,7 @@ _**General Notes:**_
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 
-## Step 1: Building and Installing Go 
+## Step 1: Installing Go 
 #### 1.1) Install dependencies  
 
    * RHEL (6.8, 7.1, 7.2, 7.3)  
